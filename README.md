@@ -18,7 +18,7 @@ Para ver todas las guías de instalación, permisos, configuración de Redis y l
 [![Platform](https://img.shields.io/badge/Paper-1.21.x-cyan?style=for-the-badge&logo=papermc&color=1e293b)](https://papermc.io)
 [![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk&color=ea580c)](https://www.oracle.com/java/)
 [![Security](https://img.shields.io/badge/Architecture-Zero%20Trust-emerald?style=for-the-badge&color=10b981)](https://github.com/tysonffoficial-bot/PremiumLoginForce)
-[![BuiltByBit](https://img.shields.io/badge/Get_It_On-BuiltByBit-0066FF?style=for-the-badge&logo=builtbybit&logoColor=white&color=0066FF)](TU_LINK_DE_BUILTBYBIT)
+[![BuiltByBit](https://img.shields.io/badge/Get_It_On-BuiltByBit-0066FF?style=for-the-badge&logo=builtbybit&logoColor=white&color=0066FF[)](https://builtbybit.com/resources/premiumloginforce.142191/)
 
 </div>
 ---
