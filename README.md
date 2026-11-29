@@ -1,3 +1,18 @@
+<p align="center">
+  <img src="assets/banner.png" alt="Premium Login Force Banner" width="100%">
+</p>
+
+# 🛡️ PremiumLoginForce (v9.0.0-hybrid.beta2)
+
+> **Zero Trust Identity & Enterprise Security Suite for Minecraft Networks**
+
+---
+
+### 📖 Documentación Completa
+Para ver todas las guías de instalación, permisos, configuración de Redis y la Web Console:  
+👉 **[Visita la Wiki Oficial aquí](https://github.com/tysonffoficial-bot/PremiumLoginForce/wiki)**
+
+---
 ## 8.0.4 command-registration hotfix
 
 - `/2fa` is now the primary Bukkit command.
