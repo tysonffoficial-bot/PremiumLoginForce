@@ -1,0 +1,3 @@
+package net.axelity.premiumloginforce.api.events;
+import org.bukkit.entity.Player;import org.bukkit.event.Event;import org.bukkit.event.HandlerList;
+public final class CriticalAccountLoginEvent extends Event{private static final HandlerList HANDLERS=new HandlerList();private final Player player;private final String sessionId;private final int risk;public CriticalAccountLoginEvent(Player p,String id,int risk){player=p;sessionId=id;this.risk=risk;}public Player getPlayer(){return player;}public String getSessionId(){return sessionId;}public int getRisk(){return risk;}@Override public HandlerList getHandlers(){return HANDLERS;}public static HandlerList getHandlerList(){return HANDLERS;}}

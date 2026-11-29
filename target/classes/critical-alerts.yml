@@ -1,0 +1,67 @@
+# ============================================================================
+# PremiumLoginForce 8.0 — CRITICAL ACCOUNT ALERTING
+# Discord + Gmail/SMTP. Secrets are migrated to AES-256-GCM encrypted fields.
+# Passwords, password hashes, TOTP secrets and recovery codes are NEVER sent.
+# ============================================================================
+critical-alerts:
+  enabled: true
+  cooldown-seconds: 15
+
+  privacy:
+    include-full-ip-discord: false
+    include-full-ip-email: false
+    include-session-id: true
+
+  discord:
+    enabled: false
+    # Pega el webhook una vez. Tras reload/startup se cifra y este campo queda vacío.
+    webhook-url: ""
+    webhook-url-encrypted: ""
+    username: "PremiumLoginForce • Critical Security"
+    avatar-url: ""
+    color: 65535
+    mention: ""
+    title: "🚨 Acceso a cuenta crítica"
+    description:
+      - "**Cuenta:** `%player%`"
+      - "**Grupo/Perfil:** `%group%` / `%profile%`"
+      - "**Servidor:** `%server%`"
+      - "**IP:** `%ip%`"
+      - "**Sesión:** `%session%`"
+      - "**Riesgo:** `%risk%/100 • %risk_level%`"
+      - "**Método:** `%method%`"
+      - "**Hora:** `%time%`"
+
+  gmail:
+    enabled: false
+    smtp-host: "smtp.gmail.com"
+    smtp-port: 587
+    starttls: true
+    # RFC2818-style endpoint identification. No aceptar certificados para otro host.
+    verify-hostname: true
+    username: "tu-correo@gmail.com"
+    # Usa una App Password de Google. NUNCA pongas tu contraseña normal.
+    app-password: ""
+    app-password-encrypted: ""
+    from-name: "PremiumLoginForce Security"
+    from-address: "tu-correo@gmail.com"
+    recipients:
+      - "tu-correo@gmail.com"
+    subject: "[AXELITY SECURITY] Acceso crítico: %player% • %risk_level%"
+    body:
+      - "PremiumLoginForce 8.0 — Critical Account Alert"
+      - ""
+      - "Cuenta: %player%"
+      - "UUID: %uuid%"
+      - "Grupo: %group%"
+      - "Perfil: %profile%"
+      - "Servidor: %server%"
+      - "IP: %ip%"
+      - "Session ID: %session%"
+      - "Riesgo: %risk%/100 (%risk_level%)"
+      - "Método: %method%"
+      - "Trusted IP: %trusted_ip%"
+      - "Trusted Device Signal: %trusted_device%"
+      - "Hora: %time%"
+      - ""
+      - "Si no reconoces este acceso, activa lockdown y revoca la cuenta inmediatamente."

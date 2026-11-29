@@ -1,0 +1,196 @@
+name: PremiumLoginForce
+version: 9.0.0-hybrid.beta2
+main: net.axelity.premiumloginforce.PremiumLoginForce
+api-version: '1.21'
+author: Axelity
+description: "Hybrid authentication: standalone passwords and TOTP, or PremiumLogin bridge with advanced v8 security managers."
+softdepend: [PremiumLogin, LuckPerms, PlaceholderAPI]
+
+# Paper resolves the pinned JDBC runtime libraries from Maven Central.
+# Bouncy Castle remains bundled inside the distributed JAR.
+libraries:
+  - com.mysql:mysql-connector-j:9.7.0
+  - com.google.protobuf:protobuf-java:4.31.1
+  - org.mariadb.jdbc:mariadb-java-client:3.5.10
+  - org.xerial:sqlite-jdbc:3.53.4.0
+
+# Own auth commands activate only when PremiumLogin is absent; the plugin must
+# load after PremiumLogin via softdepend so external commands retain precedence.
+commands:
+  register:
+    description: Registra tu cuenta (solo modo independiente).
+    usage: /register <password> <password>
+  login:
+    description: Inicia sesion (solo modo independiente).
+    usage: /login <password>
+    aliases: [l]
+  changepassword:
+    description: Cambia tu password (solo modo independiente).
+    usage: /changepassword <old> <new>
+  logout:
+    description: Cierra la sesion local (solo modo independiente).
+    usage: /logout
+  forcelogin:
+    description: Obliga a un jugador a autenticarse nuevamente.
+    usage: /forcelogin <jugador>
+  forceloginall:
+    description: Obliga a todos los jugadores conectados a autenticarse nuevamente.
+    usage: /forceloginall
+  flstatus:
+    description: Muestra el estado de seguridad/autenticacion de un jugador.
+    usage: /flstatus <jugador>
+  plogin:
+    aliases: [authlogin, loginplayer]
+    description: Aprueba el paso de password administrativamente. Nunca omite un 2FA requerido por IP o sesion critica.
+    usage: /plogin <jugador>
+  2fa:
+    aliases: [twofactor, plf2fa]
+    description: Verifica TOTP/recovery code y permite self-service setup de 2FA.
+    usage: /2fa <codigo|setup|cancel|status|recovery>
+  premiumloginforce:
+    aliases: [plf]
+    description: Administracion avanzada de PremiumLoginForce.
+    usage: /plf
+  plfgui:
+    aliases: [securitygui, authgui]
+    description: Abre el Security Center de PremiumLoginForce.
+    usage: /plfgui [jugador]
+
+  plfpassword:
+    aliases: [adminpassword, setpassword]
+    description: Administracion segura de contraseñas PremiumLogin sin revelar credenciales.
+    usage: /plfpassword <status|set|generate|expire|clearforce|policy>
+
+permissions:
+  premiumloginforce.force:
+    default: op
+  premiumloginforce.force.all:
+    default: op
+  premiumloginforce.status:
+    default: op
+  premiumloginforce.admin:
+    default: op
+  premiumloginforce.login.others:
+    default: false
+  premiumloginforce.security.manage:
+    default: false
+  premiumloginforce.protected:
+    default: false
+  premiumloginforce.alerts:
+    default: op
+  premiumloginforce.gui:
+    default: op
+  premiumloginforce.gui.others:
+    default: false
+  premiumloginforce.web.manage:
+    default: false
+  premiumloginforce.reconnect.bypass:
+    description: Omite el cooldown Anti-Reconnect al desconectarse.
+    default: false
+
+  premiumloginforce.password.manage:
+    description: Permite administrar contraseñas de rangos inferiores segun la politica de grupos.
+    default: false
+  premiumloginforce.password.override:
+    description: Omite la proteccion de jerarquia/grupos para recuperacion de emergencia.
+    default: false
+  premiumloginforce.password.immune:
+    description: Hace que la cuenta sea inmune a administracion de contraseñas por jugadores sin override.
+    default: false
+  premiumloginforce.critical:
+    description: Marca la cuenta como critica para perfiles/alertas de seguridad.
+    default: false
+  premiumloginforce.session.manage:
+    description: Permite administrar y revocar sesiones.
+    default: false
+  premiumloginforce.device.manage:
+    description: Permite administrar perfiles de dispositivo confiables.
+    default: false
+  premiumloginforce.approval.manage:
+    description: Permite aprobar o denegar accesos criticos pendientes.
+    default: false
+  premiumloginforce.keys.manage:
+    description: Permite inspeccionar y rotar claves criptograficas.
+    default: false
+  premiumloginforce.network.manage:
+    description: Permite administrar el network sync.
+    default: false
+  premiumloginforce.alerts.manage:
+    description: Permite probar y administrar alertas criticas.
+    default: false
+  premiumloginforce.incident.manage:
+    description: Administra el Security Operations Center y sus incidentes.
+    default: false
+  premiumloginforce.adaptive.manage:
+    description: Consulta y prueba el Adaptive Defense Engine.
+    default: false
+  premiumloginforce.maintenance.manage:
+    description: Administra ventanas de mantenimiento de seguridad.
+    default: false
+  premiumloginforce.report.manage:
+    description: Consulta y exporta reportes de seguridad redactados.
+    default: false
+  premiumloginforce.security.override:
+    description: Override de emergencia para administrar cuentas de igual/mayor jerarquia. No dar a staff normal.
+    default: false
+  premiumloginforce.security.immune:
+    description: Protege la cuenta contra mutaciones administrativas de 2FA/IP/sesiones/devices por jugadores sin override.
+    default: false
+  premiumloginforce.2fa.self:
+    description: Permite auto-configurar 2FA aunque el perfil no lo exija. Los perfiles con require-2fa no necesitan este permiso.
+    default: false
+  premiumloginforce.stepup.required:
+    description: Fuerza Step-Up en comandos sensibles aunque la cuenta no sea OP.
+    default: false
+  premiumloginforce.operation.approve:
+    description: Permite aprobar operaciones Dual-Control de otra cuenta critica.
+    default: false
+  premiumloginforce.freeze.manage:
+    description: Permite congelar/descongelar cuentas respetando jerarquia.
+    default: false
+  premiumloginforce.breakglass.manage:
+    description: Genera y revoca codigos de recuperacion Break-Glass.
+    default: false
+  premiumloginforce.timeline.view:
+    description: Permite consultar Security Timeline respetando jerarquia.
+    default: false
+  premiumloginforce.playbook.manage:
+    description: Permite ejecutar playbooks de respuesta manualmente.
+    default: false
+  premiumloginforce.integrity.manage:
+    description: Permite verificar y firmar la configuracion critica.
+    default: false
+  premiumloginforce.*:
+    default: false
+    children:
+      premiumloginforce.force: true
+      premiumloginforce.force.all: true
+      premiumloginforce.status: true
+      premiumloginforce.admin: true
+      premiumloginforce.login.others: true
+      premiumloginforce.security.manage: true
+      premiumloginforce.alerts: true
+      premiumloginforce.gui: true
+      premiumloginforce.gui.others: true
+      premiumloginforce.web.manage: true
+      premiumloginforce.reconnect.bypass: true
+      premiumloginforce.2fa.self: true
+      premiumloginforce.password.manage: true
+      premiumloginforce.password.override: true
+      premiumloginforce.session.manage: true
+      premiumloginforce.device.manage: true
+      premiumloginforce.approval.manage: true
+      premiumloginforce.keys.manage: true
+      premiumloginforce.network.manage: true
+      premiumloginforce.alerts.manage: true
+      premiumloginforce.incident.manage: true
+      premiumloginforce.adaptive.manage: true
+      premiumloginforce.maintenance.manage: true
+      premiumloginforce.report.manage: true
+      premiumloginforce.security.override: true
+      premiumloginforce.operation.approve: true
+      premiumloginforce.freeze.manage: true
+      premiumloginforce.breakglass.manage: true
+      premiumloginforce.timeline.view: true
+      premiumloginforce.playbook.manage: true
+      premiumloginforce.integrity.manage: true

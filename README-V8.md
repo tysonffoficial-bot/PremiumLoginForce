@@ -1,0 +1,175 @@
+# PremiumLoginForce 8.0.4 — Zero Trust Network Edition
+
+Paper 1.21.x / Java 21 security add-on for PremiumLogin 1.1 by oscarinusz.
+
+V8 works in both **standalone** and **network** deployments. `deployment.mode: AUTO` uses standalone mode when Redis/network sync is disabled and network mode when it is enabled.
+
+## 8.0.4 command-registration hotfix
+
+`/2fa` is the primary command; `/twofactor` and `/plf2fa` are aliases.
+All aliases are accepted by the security lock and Step-Up filters.
+
+## 8.0.3 self-service 2FA
+
+Protected accounts can privately enroll with `/2fa setup` after proving their PremiumLogin password. The secret is never sent to another player or administrator. `/2fa cancel`, `/2fa status`, and step-up protected `/2fa recovery` are included.
+
+## V8 security layers
+
+- PremiumLogin password bridge with fail-closed protection.
+- Google Authenticator / TOTP, recovery codes and anti-replay.
+- Per-session 2FA for critical profiles.
+- **Step-Up authentication for sensitive commands** such as `/op`, `/lp`, `/stop` and security administration commands.
+- Optional standards-based **WebAuthn / Passkeys** through the HTTPS console (ES256/P-256, origin/rpId/challenge/counter validation).
+- Trusted IP engine with HMAC fingerprints and expiry.
+- Trusted-device risk signals.
+- Signed short-lived session assertions.
+- Session manager and single-session duplicate-account lock.
+- Anti-Reconnect and local/distributed rate limiting.
+- LuckPerms security profiles and hierarchy guards.
+- Password Admin Shield + Argon2id password-history protection (no plaintext recovery).
+- Dual-control / four-eyes approval for configured critical operations.
+- Account Freeze and Break-Glass emergency recovery.
+- Emergency approval for critical/new-IP access.
+- Risk Engine, optional impossible-travel signal and adaptive response.
+- Honey/canary accounts and configurable response playbooks.
+- Security Timeline and SOC incident management.
+- YAML / SQLite / MySQL / MariaDB storage with encrypted secrets and local mirror.
+- Redis synchronization with HMAC, timestamps, nonces and replay rejection.
+- Encrypted Backup Vault, Key Rotation, audit chain and optional off-host audit anchor.
+- Discord webhook + Gmail/SMTP alerts for critical accounts.
+- Config-integrity HMAC verification for critical YAML files.
+- PlaceholderAPI expansion and public Bukkit API/events.
+- Configurable Security Center GUI and HTTPS admin/passkey console.
+- Industrial startup diagnostics, posture analysis and cryptographic self-tests.
+
+## Standalone / Network
+
+```yaml
+deployment:
+  mode: "AUTO" # AUTO, STANDALONE, NETWORK
+
+network-sync:
+  enabled: false
+```
+
+For a single Paper server, leave Redis disabled. For a Velocity/Bungee-style network, enable Redis on every backend, use the same channel/shared secret, and give every backend a unique `server-name`.
+
+V8 network channel default:
+
+```yaml
+network-sync:
+  channel: "premiumloginforce:v8:security"
+```
+
+## Sensitive-command Step-Up
+
+```yaml
+zero-trust:
+  step-up:
+    enabled: true
+    scope: "PROTECTED"
+    grace-seconds: 120
+    protected-commands:
+      - "/op"
+      - "/deop"
+      - "/stop"
+      - "/lp"
+      - "/luckperms"
+      - "/plf lockdown"
+      - "/plf keys rotate"
+      - "/plf 2fa reset"
+```
+
+When a protected user runs one of these commands, the command is held until a fresh factor is completed:
+
+```text
+/2fa <Google-Authenticator-code>
+```
+
+or, if Passkeys are enabled:
+
+```text
+/plf passkey auth
+```
+
+## Dual-control
+
+Critical actions can require a second distinct administrator:
+
+```text
+/plf operation list
+/plf operation show <id>
+/plf operation approve <id>
+/plf operation deny <id>
+```
+
+## Account freeze / break-glass
+
+```text
+/plf freeze <player> [reason]
+/plf unfreeze <player>
+/plf breakglass generate <player>
+/plf breakglass use <code>
+/plf breakglass revoke <player>
+```
+
+Break-glass codes are one-time HMAC-protected recovery credentials and every use creates critical audit/SOC telemetry.
+
+## Passkeys / WebAuthn
+
+Disabled by default. Configure an HTTPS origin and rpId first:
+
+```yaml
+zero-trust:
+  passkeys:
+    enabled: true
+    rp-id: "auth.example.net"
+    origin: "https://auth.example.net"
+    public-url: "https://auth.example.net"
+    require-user-verification: true
+```
+
+Then:
+
+```text
+/plf passkey enroll
+/plf passkey auth
+```
+
+Do not expose the built-in web console directly to the public Internet without proper TLS/reverse-proxy/network controls.
+
+## Useful V8 commands
+
+```text
+/plf deployment
+/plf stepup status
+/plf elevate
+/plf freeze <player>
+/plf operation list
+/plf breakglass status
+/plf passkey status
+/plf timeline <player> [limit]
+/plf playbook run <name> <player>
+/plf configintegrity verify
+/plf recovery status
+/plf token status <player>
+```
+
+All V7 commands remain available.
+
+## Recommended validation after upgrade
+
+```text
+/plf doctor
+/plf posture
+/plf selftest
+/plf deployment
+/plf network status
+/plf configintegrity verify
+```
+
+`config-integrity` is disabled by default so normal configuration edits do not lock the server. Enable it only after the files are ready, then run `/plf configintegrity sign`.
+
+## Security note
+
+No software can guarantee that there will never be bugs or compromises. Keep Paper, Java, PremiumLogin, LuckPerms and the host patched; isolate backend ports behind the proxy; use verified TLS for remote databases/Redis; keep recovery keys off-host; and test V8 on staging before production deployment.

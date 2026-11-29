@@ -1,0 +1,27 @@
+name: Build PremiumLoginForce hybrid
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Compile and package (official Paper API)
+        run: mvn --batch-mode -U clean package
+      - name: Upload development artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PremiumLoginForce-hybrid-dev-build
+          path: target/PremiumLoginForce-9.0.0-hybrid.beta1.jar
+          if-no-files-found: error

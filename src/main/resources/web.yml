@@ -1,0 +1,37 @@
+# PremiumLoginForce v8 - Zero Trust Security Operations Web Console
+# Disabled by default. The safest setup is localhost + HTTPS + reverse proxy/VPN.
+web:
+  enabled: false
+  bind: "127.0.0.1"
+  port: 8765
+  allow-remote: false
+  worker-threads: 4
+
+  https:
+    enabled: true
+    # A persistent self-signed RSA-3072 certificate is generated automatically.
+    # Browsers will warn unless you trust the certificate or place a trusted reverse proxy in front.
+
+  auth:
+    max-failures: 5
+    lock-seconds: 300
+    # Evita recalcular Argon2 en cada refresh del dashboard una vez autenticado.
+    cache-seconds: 300
+    argon2:
+      memory-kib: 65536
+      iterations: 3
+      parallelism: 1
+
+  actions:
+    # Read-only by default. Enable only if you really need remote security actions.
+    enabled: false
+
+  soc:
+    # Incident acknowledgement/closure are separate from global emergency actions.
+    # Keep disabled until explicitly enabled by the server owner.
+    incident-actions:
+      enabled: false
+    show-incidents: true
+    incident-limit: 25
+    show-maintenance: true
+    show-adaptive-defense: true

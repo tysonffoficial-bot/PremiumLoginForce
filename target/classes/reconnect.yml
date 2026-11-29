@@ -1,0 +1,64 @@
+# ============================================================================
+# PremiumLoginForce 5.1.0 — ANTI-RECONNECT ENGINE
+# Este archivo controla exclusivamente la prevención de reconexión rápida.
+# Se puede recargar con: /plf reload
+# ============================================================================
+
+enabled: true
+
+# Segundos que debe esperar un jugador después de desconectarse.
+# 0 = desactivado aunque enabled sea true.
+cooldown-seconds: 5
+
+# Cómo se identifica el cooldown:
+# UUID = recomendado. No afecta a otros jugadores que compartan la misma red.
+# IP   = todos los jugadores de esa IP comparten el cooldown.
+# BOTH = aplica UUID + IP (más agresivo; cuidado con casas/colegios/NAT).
+identity-mode: "UUID"
+
+# ALL            = todos los jugadores.
+# PROTECTED_ONLY = solo OP/cuentas protegidas por PremiumLoginForce.
+scope: "ALL"
+
+# Los jugadores con este permiso no reciben cooldown al desconectarse.
+bypass-permission: "premiumloginforce.reconnect.bypass"
+
+# Oculta parcialmente la IP si utilizas %ip% en el mensaje.
+mask-ip-in-message: true
+
+# Escribe cada intento bloqueado en logs/security.log con la cadena HMAC.
+audit-blocked-attempts: true
+
+# Protección de memoria ante abuso masivo de conexiones.
+max-tracked-entries: 10000
+
+# ============================================================================
+# MENSAJE PERSONALIZADO
+# Soporta códigos & y hex en formato &x&R&R&G&G&B&B.
+# Cada entrada es una línea del mensaje de desconexión.
+#
+# Placeholders:
+#   %player%       nombre del jugador
+#   %seconds%      segundos restantes (redondeados hacia arriba)
+#   %milliseconds% milisegundos restantes
+#   %cooldown%     cooldown total configurado
+#   %attempts%     intentos de reconexión bloqueados durante este cooldown
+#   %ip%           IP actual (enmascarada si está activado arriba)
+#   %prefix%       prefix configurado de PremiumLoginForce
+# ============================================================================
+message:
+  - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+  - "&x&F&F&3&5&4&5&l⚠ RECONEXIÓN DEMASIADO RÁPIDA"
+  - ""
+  - "&7Tu conexión anterior acaba de cerrarse."
+  - "&7Espera &f&l%seconds% segundo(s) &7antes de volver a entrar."
+  - ""
+  - "&8▸ &7Jugador: &f%player%"
+  - "&8▸ &7Protección: &bPremiumLoginForce"
+  - "&8▸ &7Intento bloqueado: &f#%attempts%"
+  - ""
+  - "&7Esta espera protege el proceso de autenticación"
+  - "&7y evita reconexiones automatizadas o abusivas."
+  - ""
+  - "&8Puedes volver a entrar en &f%seconds%s&8."
+  - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"

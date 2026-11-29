@@ -1,0 +1,35 @@
+# PremiumLoginForce 8.0 - Single Session Account Lock
+# Prevents a second connection from entering with a username/UUID that is already online.
+# The EXISTING player is never kicked; the NEW connection is rejected.
+
+enabled: true
+
+# Protect by username, UUID, or both. BOTH is recommended.
+identity-mode: "BOTH"
+
+# Protects the tiny race window between pre-login and PlayerJoinEvent.
+# A reservation disappears automatically if the connection never finishes.
+reservation-timeout-seconds: 30
+
+# Privacy options for the rejection/audit message.
+mask-ip-in-message: true
+audit-blocked-attempts: true
+
+# No bypass exists by default. This intentionally protects OP/Owner accounts too.
+# If you ever need emergency access, disconnect the original session first.
+
+message:
+  - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+  - "&x&F&F&3&5&4&5&l⚠ CUENTA YA CONECTADA"
+  - ""
+  - "&7La cuenta &f&l%player% &7ya tiene una sesión activa."
+  - "&7Por seguridad, no se permiten dos conexiones"
+  - "&7simultáneas con el mismo usuario."
+  - ""
+  - "&8▸ &7Sesión activa desde hace: &f%session_seconds%s"
+  - "&8▸ &7Intento desde: &f%ip%"
+  - ""
+  - "&cLa sesión original NO fue desconectada."
+  - "&7Si esta cuenta es tuya, cierra la sesión anterior"
+  - "&7antes de volver a conectarte."
+  - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"

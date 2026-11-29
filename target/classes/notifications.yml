@@ -1,0 +1,11 @@
+# Optional outbound generic security webhook notifications.
+webhook:
+  enabled: false
+  url: ""
+  url-encrypted: ""
+  username: "PremiumLoginForce Security"
+  timeout-seconds: 5
+  max-message-length: 1800
+  allow-local-http: false
+  events:
+    - "*"
